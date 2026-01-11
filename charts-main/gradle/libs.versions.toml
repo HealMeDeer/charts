@@ -1,0 +1,52 @@
+[versions]
+# Java version
+java = "17"
+
+# Android gradle plugin version
+agp = "8.12.0"
+
+androidx-navigation = "2.9.0"
+androidx-lifecycle = "2.9.4"
+
+# Kotlin compatibility
+# https://www.jetbrains.com/help/kotlin-multiplatform-dev/compose-compatibility-and-versioning.html#kotlin-compatibility
+compose = "1.9.2"
+compose-plugin = "1.9.0"
+# https://plugins.gradle.org/plugin/org.jetbrains.kotlin.multiplatform
+kotlin-multiplatform = "2.2.20"
+# Coroutines version
+kotlinx-coroutines = "1.10.2"
+
+# Documentation: https://kotlin.github.io/dokka/
+dokka = "2.0.0"
+# https://github.com/vanniktech/gradle-maven-publish-plugin
+mavenPublish = "0.34.0"
+# https://github.com/gmazzo/gradle-buildconfig-plugin
+buildConfig = "5.6.8"
+# https://insert-koin.io
+# https://mvnrepository.com/artifact/io.insert-koin/koin-bom
+koin-bom = "4.1.1"
+
+[libraries]
+compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling", version.ref = "compose" }
+compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview", version.ref = "compose" }
+androidx-lifecycle-runtime-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
+androidx-lifecycle-viewmodel-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "androidx-lifecycle" }
+androidx-navigation-compose = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "androidx-navigation" }
+dokka-doc = { group = "org.jetbrains.dokka", name="android-documentation-plugin", version.ref = "dokka" }
+dokka-versions = {group = "org.jetbrains.dokka", name = "versioning-plugin", version.ref = "dokka" }
+koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin-bom" }
+koin-android = { module = "io.insert-koin:koin-android", version.ref = "koin-bom" }
+koin-compose-viewmodel = { module = "io.insert-koin:koin-compose-viewmodel", version.ref = "koin-bom" }
+kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }
+
+[plugins]
+androidApplication = { id = "com.android.application", version.ref = "agp" }
+androidLibrary = { id = "com.android.library", version.ref = "agp" }
+jetbrainsCompose = { id = "org.jetbrains.compose", version.ref = "compose-plugin" }
+kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin-multiplatform" }
+dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
+mavenPublish = { id = "com.vanniktech.maven.publish", version.ref = "mavenPublish" }
+build-config = { id = "com.github.gmazzo.buildconfig", version.ref = "buildConfig" }
+# https://developer.android.com/develop/ui/compose/compiler
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin-multiplatform" }
